@@ -27,25 +27,25 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 20px 14px 40px;
+      padding: 24px 28px 48px;
     }
 
     .app {
       width: 100%;
-      max-width: 680px;
+      max-width: none;
     }
 
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem);
       font-weight: 700;
       letter-spacing: 0.04em;
     }
@@ -53,15 +53,15 @@
     .steps {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .step-pill {
       text-align: center;
-      padding: 6px 4px;
+      padding: 10px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.95rem;
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--line);
@@ -77,38 +77,42 @@
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 22px;
+      padding: clamp(22px, 3vw, 40px);
       box-shadow: 0 6px 20px rgba(63, 61, 59, 0.06);
+      min-height: calc(100vh - 190px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .section-title {
       margin: 0 0 8px;
-      font-size: 1.2rem;
+      font-size: clamp(1.35rem, 1.8vw, 1.75rem);
     }
 
     .hint {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.65;
     }
 
     .option-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin: 14px 0 20px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
     }
 
     button {
       font: inherit;
       cursor: pointer;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--line);
       background: #fff;
       color: var(--text);
-      padding: 11px 14px;
+      padding: 14px 18px;
       transition: 0.15s ease;
     }
 
@@ -138,31 +142,31 @@
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-top: 18px;
+      margin-top: 22px;
     }
 
     .row-left, .row-right {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
     .range-box {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 12px 0 16px;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 14px 0 20px;
     }
 
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
-      margin: 10px 0;
+      margin: 14px 0;
     }
 
     .stat-banner {
@@ -171,59 +175,60 @@
       gap: 8px;
       background: var(--tag-bg);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       margin-bottom: 12px;
+      width: fit-content;
     }
 
     .roulette-box {
       text-align: center;
-      padding: 34px 16px;
-      border-radius: 16px;
+      padding: clamp(48px, 8vw, 96px) 24px;
+      border-radius: 18px;
       background: #fff;
       border: 1px dashed var(--line);
-      margin: 16px 0;
+      margin: 20px 0;
     }
 
     .roulette-name {
-      font-size: 1.7rem;
+      font-size: clamp(2rem, 3.6vw, 3rem);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .roulette-sub {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
     }
 
     .result-card {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-      margin: 14px 0;
+      border-radius: 18px;
+      padding: clamp(28px, 4vw, 44px);
+      margin: 18px 0;
     }
 
     .result-shop {
-      font-size: 1.55rem;
+      font-size: clamp(1.85rem, 3vw, 2.6rem);
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0 0 10px;
     }
 
     .result-dish {
-      font-size: 1.15rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.65rem);
       color: var(--accent-dark);
       font-weight: 600;
-      margin: 0 0 10px;
+      margin: 0 0 14px;
     }
 
     .meta {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 1rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 16px;
     }
 
     .drawer-backdrop {
@@ -233,7 +238,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
       z-index: 50;
     }
 
@@ -241,34 +246,41 @@
 
     .drawer {
       width: 100%;
-      max-width: 640px;
+      max-width: 960px;
       background: var(--card);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 24px;
       border: 1px solid var(--line);
-      max-height: 86vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     textarea {
       width: 100%;
-      min-height: 280px;
-      border-radius: 12px;
+      min-height: 360px;
+      border-radius: 14px;
       border: 1px solid var(--line);
-      padding: 12px;
+      padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       background: #fff;
       color: var(--text);
       resize: vertical;
     }
 
     .status-msg {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: var(--ok);
       min-height: 1.2em;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 14px 12px 32px; }
+      .steps { gap: 5px; }
+      .step-pill { font-size: 0.75rem; padding: 6px 4px; }
+      .card { min-height: auto; }
     }
   </style>
 </head>
@@ -306,7 +318,7 @@
 
   <script>
     const STORAGE_KEY = "what_to_eat_menu_v1";
-    const FALLBACK_COORDS = { lat: 22.656, lng: 120.285 }; // 高雄鼓山備援座標
+    const FALLBACK_COORDS = { lat: 22.656, lng: 120.285 };
 
     const DEFAULT_SHOPS = [
       {
@@ -370,9 +382,9 @@
       coords: null,
       locationStatus: "尚未定位",
       maxDistance: 6000,
-      staple: "all",   // 飯 | 麵 | 餃類 | 其他 | all
-      broth: "all",    // soup | dry | all
-      seafood: "all",  // non | seafood | all
+      staple: "all",
+      broth: "all",
+      seafood: "all",
       lastPickKey: null,
       currentResult: null,
       spinning: false,
@@ -446,21 +458,13 @@
     function getFilteredPool() {
       return getRangePool().filter((entry) => {
         if (entry.isOmakase) return true;
-
-        if (state.staple !== "all" && entry.staple !== state.staple) {
-          return false;
-        }
-
+        if (state.staple !== "all" && entry.staple !== state.staple) return false;
         if (state.broth !== "all") {
           const canEither = entry.broth === "both";
-          if (!canEither && entry.broth !== state.broth) {
-            return false;
-          }
+          if (!canEither && entry.broth !== state.broth) return false;
         }
-
         if (state.seafood === "non" && entry.seafood) return false;
         if (state.seafood === "seafood" && !entry.seafood) return false;
-
         return true;
       });
     }
@@ -507,18 +511,20 @@
 
       if (state.step === 1) {
         stage.innerHTML = `
-          <h2 class="section-title">P1 定位與最大距離</h2>
-          <p class="hint">最小距離固定為 0 公尺，只選擇最大半徑（0～最大距離皆納入候選池）。</p>
-          <div class="stat-banner">${state.locationStatus}｜範圍內候選 ${rangePool.length} 筆</div>
-          <div class="range-box">
-            <div>最大距離：<strong>${state.maxDistance.toLocaleString()} 公尺</strong></div>
-            <input type="range" min="500" max="12000" step="100" value="${state.maxDistance}"
-              oninput="state.maxDistance = Number(this.value); render();" />
-            <div class="row-left">
-              ${[1800, 3000, 6000, 10000].map((m) => `
-                <button type="button" class="${state.maxDistance === m ? "selected" : ""}"
-                  onclick="state.maxDistance = ${m}; render();">${m.toLocaleString()}m</button>
-              `).join("")}
+          <div>
+            <h2 class="section-title">P1 定位與最大距離</h2>
+            <p class="hint">最小距離固定為 0 公尺，只選擇最大半徑（0～最大距離皆納入候選池）。</p>
+            <div class="stat-banner">${state.locationStatus}｜範圍內候選 ${rangePool.length} 筆</div>
+            <div class="range-box">
+              <div>最大距離：<strong>${state.maxDistance.toLocaleString()} 公尺</strong></div>
+              <input type="range" min="500" max="12000" step="100" value="${state.maxDistance}"
+                oninput="state.maxDistance = Number(this.value); render();" />
+              <div class="row-left">
+                ${[1800, 3000, 6000, 10000].map((m) => `
+                  <button type="button" class="${state.maxDistance === m ? "selected" : ""}"
+                    onclick="state.maxDistance = ${m}; render();">${m.toLocaleString()}m</button>
+                `).join("")}
+              </div>
             </div>
           </div>
           <div class="row">
@@ -531,21 +537,23 @@
 
       if (state.step === 2) {
         const opts = [
-          { value: "饭", label: "飯" },
+          { value: "飯", label: "飯" },
           { value: "麵", label: "麵" },
           { value: "餃類", label: "餃類" },
           { value: "其他", label: "其他" },
           { value: "all", label: "皆可" }
-        ].map((o) => ({ ...o, value: o.value === "饭" ? "飯" : o.value }));
+        ];
         stage.innerHTML = `
-          <h2 class="section-title">P2 主食分類</h2>
-          <p class="hint">無菜單店家會全程保留。</p>
-          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
-          <div class="option-grid">
-            ${opts.map((o) => `
-              <button type="button" class="${state.staple === o.value ? "selected" : ""}"
-                onclick="state.staple = '${o.value}'; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">P2 主食分類</h2>
+            <p class="hint">無菜單店家會全程保留。</p>
+            <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+            <div class="option-grid">
+              ${opts.map((o) => `
+                <button type="button" class="${state.staple === o.value ? "selected" : ""}"
+                  onclick="state.staple = '${o.value}'; render();">${o.label}</button>
+              `).join("")}
+            </div>
           </div>
           <div class="row">
             <button type="button" onclick="state.step = 1; render();">上一步</button>
@@ -562,14 +570,16 @@
           { value: "all", label: "皆可" }
         ];
         stage.innerHTML = `
-          <h2 class="section-title">P3 湯乾偏好</h2>
-          <p class="hint">可選湯或乾的品項，不管選哪個按鈕都會列入候選池。</p>
-          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
-          <div class="option-grid">
-            ${opts.map((o) => `
-              <button type="button" class="${state.broth === o.value ? "selected" : ""}"
-                onclick="state.broth = '${o.value}'; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">P3 湯乾偏好</h2>
+            <p class="hint">可選湯或乾的品項，不管選哪個按鈕都會列入候選池。</p>
+            <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+            <div class="option-grid">
+              ${opts.map((o) => `
+                <button type="button" class="${state.broth === o.value ? "selected" : ""}"
+                  onclick="state.broth = '${o.value}'; render();">${o.label}</button>
+              `).join("")}
+            </div>
           </div>
           <div class="row">
             <button type="button" onclick="state.step = 2; render();">上一步</button>
@@ -586,14 +596,16 @@
           { value: "all", label: "皆可" }
         ];
         stage.innerHTML = `
-          <h2 class="section-title">P4 海鮮篩選</h2>
-          <p class="hint">無菜單店家會全程保留。</p>
-          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
-          <div class="option-grid">
-            ${opts.map((o) => `
-              <button type="button" class="${state.seafood === o.value ? "selected" : ""}"
-                onclick="state.seafood = '${o.value}'; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">P4 海鮮篩選</h2>
+            <p class="hint">無菜單店家會全程保留。</p>
+            <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+            <div class="option-grid">
+              ${opts.map((o) => `
+                <button type="button" class="${state.seafood === o.value ? "selected" : ""}"
+                  onclick="state.seafood = '${o.value}'; render();">${o.label}</button>
+              `).join("")}
+            </div>
           </div>
           <div class="row">
             <button type="button" onclick="state.step = 3; render();">上一步</button>
@@ -607,11 +619,13 @@
       if (state.step === 5) {
         const preview = state.currentResult || filteredPool[0];
         stage.innerHTML = `
-          <h2 class="section-title">P5 抽籤中</h2>
-          <p class="hint">正在從 ${filteredPool.length} 筆候選中挑出今天的選項...</p>
-          <div class="roulette-box">
-            <div class="roulette-name">${preview ? preview.shopName : "準備中"}</div>
-            <div class="roulette-sub">${preview ? preview.dishName : ""}</div>
+          <div>
+            <h2 class="section-title">P5 抽籤中</h2>
+            <p class="hint">正在從 ${filteredPool.length} 筆候選中挑出今天的選項...</p>
+            <div class="roulette-box">
+              <div class="roulette-name">${preview ? preview.shopName : "準備中"}</div>
+              <div class="roulette-sub">${preview ? preview.dishName : ""}</div>
+            </div>
           </div>
         `;
         return;
@@ -619,17 +633,19 @@
 
       const res = state.currentResult;
       stage.innerHTML = `
-        <h2 class="section-title">P6 抽籤結果</h2>
-        ${res ? `
-          <div class="result-card">
-            <p class="result-shop">${res.shopName}</p>
-            <p class="result-dish">${res.dishName}</p>
-            <div class="meta">
-              <span>直線距離約 ${res.distance.toLocaleString()} 公尺</span>
-              ${res.isOmakase ? "<span>無菜單保留</span>" : `<span>主食：${res.staple}</span>`}
+        <div>
+          <h2 class="section-title">P6 抽籤結果</h2>
+          ${res ? `
+            <div class="result-card">
+              <p class="result-shop">${res.shopName}</p>
+              <p class="result-dish">${res.dishName}</p>
+              <div class="meta">
+                <span>直線距離約 ${res.distance.toLocaleString()} 公尺</span>
+                ${res.isOmakase ? "<span>無菜單保留</span>" : `<span>主食：${res.staple}</span>`}
+              </div>
             </div>
-          </div>
-        ` : `<p class="hint">目前沒有符合條件的候選項目。</p>`}
+          ` : `<p class="hint">目前沒有符合條件的候選項目。</p>`}
+        </div>
         <div class="row">
           <button type="button" onclick="state.step = 1; render();">重新篩選</button>
           <button type="button" class="primary" onclick="startRoulette(true)">重抽一輪</button>
@@ -708,4 +724,3 @@
   </script>
 </body>
 </html>
-

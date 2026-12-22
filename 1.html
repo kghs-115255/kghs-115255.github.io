@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今天吃什麼</title>
+  <style>
+    :root {
+      --bg: #e9e6e2;
+      --card: #f5f3f0;
+      --text: #3f3d3b;
+      --muted: #76716b;
+      --line: #d6d0c8;
+      --accent: #c99b9b;
+      --accent-dark: #b38282;
+      --tag: #8c9ba5;
+      --tag-bg: #e3e7ea;
+      --ok: #7f9487;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .step-pill.active {
+      background: var(--tag);
+      color: #fff;
+      border-color: var(--tag);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(63, 61, 59, 0.06);
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .hint {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 11px 14px;
+      transition: 0.15s ease;
+    }
+
+    button:hover { border-color: var(--tag); }
+
+    button.selected {
+      background: var(--tag);
+      color: #fff;
+      border-color: var(--tag);
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover { background: var(--accent-dark); }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .row-left, .row-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .range-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0 16px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 10px 0;
+    }
+
+    .stat-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tag-bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .roulette-box {
+      text-align: center;
+      padding: 34px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px dashed var(--line);
+      margin: 16px 0;
+    }
+
+    .roulette-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .roulette-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .result-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin: 14px 0;
+    }
+
+    .result-shop {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .result-dish {
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(63, 61, 59, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+      resize: vertical;
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      color: var(--ok);
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>今天吃什麼</h1>
+      <button class="ghost" type="button" onclick="openEditor()">匯入 / 編輯 JSON</button>
+    </header>
+
+    <nav class="steps" id="stepNav"></nav>
+
+    <main class="card" id="stage"></main>
+  </div>
+
+  <div class="drawer-backdrop" id="editorBackdrop" onclick="handleBackdropClick(event)">
+    <div class="drawer">
+      <div class="row" style="margin-top:0;">
+        <strong>匯入 / 編輯菜單資料</strong>
+        <button class="ghost" type="button" onclick="closeEditor()">關閉</button>
+      </div>
+      <p class="hint" style="margin:0;">
+        資料會保存在目前瀏覽器本機。無菜單店家可將品項設為空陣列或不填品名，篩選時會全程保留。
+      </p>
+      <textarea id="jsonEditor"></textarea>
+      <div class="status-msg" id="editorStatus"></div>
+      <div class="row" style="margin-top:0;">
+        <button class="ghost" type="button" onclick="resetDefaultData()">還原示範資料</button>
+        <div class="row-right">
+          <button class="primary" type="button" onclick="saveEditorData()">儲存並套用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "what_to_eat_menu_v1";
+    const FALLBACK_COORDS = { lat: 22.656, lng: 120.285 }; // 高雄鼓山備援座標
+
+    const DEFAULT_SHOPS = [
+      {
+        id: "s1",
+        name: "巷口肉燥飯",
+        lat: 22.658,
+        lng: 120.287,
+        isOmakase: false,
+        items: [
+          { name: "肉燥飯", staple: "飯", broth: "none", seafood: false },
+          { name: "控肉飯", staple: "飯", broth: "none", seafood: false },
+          { name: "虱目魚肚粥", staple: "飯", broth: "soup", seafood: true }
+        ]
+      },
+      {
+        id: "s2",
+        name: "老牌切仔麵",
+        lat: 22.662,
+        lng: 120.292,
+        isOmakase: false,
+        items: [
+          { name: "古早味切仔麵", staple: "麵", broth: "both", seafood: false },
+          { name: "鮮蝦餛飩麵", staple: "麵", broth: "soup", seafood: true },
+          { name: "麻醬乾麵", staple: "麵", broth: "dry", seafood: false }
+        ]
+      },
+      {
+        id: "s3",
+        name: "手工水餃坊",
+        lat: 22.649,
+        lng: 120.279,
+        isOmakase: false,
+        items: [
+          { name: "高麗菜豬肉水餃", staple: "餃類", broth: "dry", seafood: false },
+          { name: "韭菜蝦仁水餃", staple: "餃類", broth: "both", seafood: true }
+        ]
+      },
+      {
+        id: "s4",
+        name: "晴光蔬食小館",
+        lat: 22.671,
+        lng: 120.301,
+        isOmakase: false,
+        items: [
+          { name: "野菇燉飯", staple: "其他", broth: "dry", seafood: false },
+          { name: "番茄蔬菜湯麵", staple: "麵", broth: "soup", seafood: false }
+        ]
+      },
+      {
+        id: "s5",
+        name: "私廚無菜單",
+        lat: 22.654,
+        lng: 120.295,
+        isOmakase: true,
+        items: []
+      }
+    ];
+
+    const state = {
+      step: 1,
+      coords: null,
+      locationStatus: "尚未定位",
+      maxDistance: 6000,
+      staple: "all",   // 飯 | 麵 | 餃類 | 其他 | all
+      broth: "all",    // soup | dry | all
+      seafood: "all",  // non | seafood | all
+      lastPickKey: null,
+      currentResult: null,
+      spinning: false,
+      shops: loadShops()
+    };
+
+    function loadShops() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_SHOPS);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_SHOPS);
+      } catch {
+        return structuredClone(DEFAULT_SHOPS);
+      }
+    }
+
+    function distanceMeters(a, b) {
+      if (!a || !b) return 0;
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const h =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+    }
+
+    function isOmakaseShop(shop) {
+      return Boolean(shop.isOmakase) || !Array.isArray(shop.items) || shop.items.length === 0;
+    }
+
+    function getRangePool() {
+      const origin = state.coords || FALLBACK_COORDS;
+      const pool = [];
+      for (const shop of state.shops) {
+        const dist = distanceMeters(origin, { lat: shop.lat, lng: shop.lng });
+        if (dist > state.maxDistance) continue;
+        if (isOmakaseShop(shop)) {
+          pool.push({
+            key: `${shop.id}::__omakase__`,
+            shopId: shop.id,
+            shopName: shop.name,
+            dishName: "無菜單料理",
+            staple: "all",
+            broth: "both",
+            seafood: "all",
+            isOmakase: true,
+            distance: dist
+          });
+        } else {
+          for (const item of shop.items) {
+            pool.push({
+              key: `${shop.id}::${item.name}`,
+              shopId: shop.id,
+              shopName: shop.name,
+              dishName: item.name,
+              staple: item.staple || "其他",
+              broth: item.broth || "both",
+              seafood: Boolean(item.seafood),
+              isOmakase: false,
+              distance: dist
+            });
+          }
+        }
+      }
+      return pool;
+    }
+
+    function getFilteredPool() {
+      return getRangePool().filter((entry) => {
+        if (entry.isOmakase) return true;
+
+        if (state.staple !== "all" && entry.staple !== state.staple) {
+          return false;
+        }
+
+        if (state.broth !== "all") {
+          const canEither = entry.broth === "both";
+          if (!canEither && entry.broth !== state.broth) {
+            return false;
+          }
+        }
+
+        if (state.seafood === "non" && entry.seafood) return false;
+        if (state.seafood === "seafood" && !entry.seafood) return false;
+
+        return true;
+      });
+    }
+
+    function requestGPS() {
+      if (!navigator.geolocation) {
+        state.coords = FALLBACK_COORDS;
+        state.locationStatus = "瀏覽器不支援定位，已改用備援座標";
+        render();
+        return;
+      }
+      state.locationStatus = "正在取得 GPS 定位...";
+      render();
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.locationStatus = "已取得目前 GPS 位置";
+          render();
+        },
+        () => {
+          state.coords = FALLBACK_COORDS;
+          state.locationStatus = "無法取得定位，已改用備援座標";
+          render();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function renderSteps() {
+      const labels = ["P1 範圍", "P2 主食", "P3 湯乾", "P4 海鮮", "P5 抽籤", "P6 結果"];
+      document.getElementById("stepNav").innerHTML = labels
+        .map((label, idx) => {
+          const n = idx + 1;
+          return `<div class="step-pill ${state.step === n ? "active" : ""}">${label}</div>`;
+        })
+        .join("");
+    }
+
+    function render() {
+      renderSteps();
+      const stage = document.getElementById("stage");
+      const rangePool = getRangePool();
+      const filteredPool = getFilteredPool();
+
+      if (state.step === 1) {
+        stage.innerHTML = `
+          <h2 class="section-title">P1 定位與最大距離</h2>
+          <p class="hint">最小距離固定為 0 公尺，只選擇最大半徑（0～最大距離皆納入候選池）。</p>
+          <div class="stat-banner">${state.locationStatus}｜範圍內候選 ${rangePool.length} 筆</div>
+          <div class="range-box">
+            <div>最大距離：<strong>${state.maxDistance.toLocaleString()} 公尺</strong></div>
+            <input type="range" min="500" max="12000" step="100" value="${state.maxDistance}"
+              oninput="state.maxDistance = Number(this.value); render();" />
+            <div class="row-left">
+              ${[1800, 3000, 6000, 10000].map((m) => `
+                <button type="button" class="${state.maxDistance === m ? "selected" : ""}"
+                  onclick="state.maxDistance = ${m}; render();">${m.toLocaleString()}m</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" onclick="requestGPS()">重新定位</button>
+            <button type="button" class="primary" onclick="state.step = 2; render();">下一步</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 2) {
+        const opts = [
+          { value: "饭", label: "飯" },
+          { value: "麵", label: "麵" },
+          { value: "餃類", label: "餃類" },
+          { value: "其他", label: "其他" },
+          { value: "all", label: "皆可" }
+        ].map((o) => ({ ...o, value: o.value === "饭" ? "飯" : o.value }));
+        stage.innerHTML = `
+          <h2 class="section-title">P2 主食分類</h2>
+          <p class="hint">無菜單店家會全程保留。</p>
+          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+          <div class="option-grid">
+            ${opts.map((o) => `
+              <button type="button" class="${state.staple === o.value ? "selected" : ""}"
+                onclick="state.staple = '${o.value}'; render();">${o.label}</button>
+            `).join("")}
+          </div>
+          <div class="row">
+            <button type="button" onclick="state.step = 1; render();">上一步</button>
+            <button type="button" class="primary" onclick="state.step = 3; render();">下一步</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 3) {
+        const opts = [
+          { value: "soup", label: "湯" },
+          { value: "dry", label: "乾" },
+          { value: "all", label: "皆可" }
+        ];
+        stage.innerHTML = `
+          <h2 class="section-title">P3 湯乾偏好</h2>
+          <p class="hint">可選湯或乾的品項，不管選哪個按鈕都會列入候選池。</p>
+          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+          <div class="option-grid">
+            ${opts.map((o) => `
+              <button type="button" class="${state.broth === o.value ? "selected" : ""}"
+                onclick="state.broth = '${o.value}'; render();">${o.label}</button>
+            `).join("")}
+          </div>
+          <div class="row">
+            <button type="button" onclick="state.step = 2; render();">上一步</button>
+            <button type="button" class="primary" onclick="state.step = 4; render();">下一步</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 4) {
+        const opts = [
+          { value: "non", label: "非海鮮" },
+          { value: "seafood", label: "海鮮" },
+          { value: "all", label: "皆可" }
+        ];
+        stage.innerHTML = `
+          <h2 class="section-title">P4 海鮮篩選</h2>
+          <p class="hint">無菜單店家會全程保留。</p>
+          <div class="stat-banner">目前符合候選 ${filteredPool.length} 筆</div>
+          <div class="option-grid">
+            ${opts.map((o) => `
+              <button type="button" class="${state.seafood === o.value ? "selected" : ""}"
+                onclick="state.seafood = '${o.value}'; render();">${o.label}</button>
+            `).join("")}
+          </div>
+          <div class="row">
+            <button type="button" onclick="state.step = 3; render();">上一步</button>
+            <button type="button" class="primary" ${filteredPool.length ? "" : "disabled"}
+              onclick="startRoulette()">開始抽籤</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 5) {
+        const preview = state.currentResult || filteredPool[0];
+        stage.innerHTML = `
+          <h2 class="section-title">P5 抽籤中</h2>
+          <p class="hint">正在從 ${filteredPool.length} 筆候選中挑出今天的選項...</p>
+          <div class="roulette-box">
+            <div class="roulette-name">${preview ? preview.shopName : "準備中"}</div>
+            <div class="roulette-sub">${preview ? preview.dishName : ""}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const res = state.currentResult;
+      stage.innerHTML = `
+        <h2 class="section-title">P6 抽籤結果</h2>
+        ${res ? `
+          <div class="result-card">
+            <p class="result-shop">${res.shopName}</p>
+            <p class="result-dish">${res.dishName}</p>
+            <div class="meta">
+              <span>直線距離約 ${res.distance.toLocaleString()} 公尺</span>
+              ${res.isOmakase ? "<span>無菜單保留</span>" : `<span>主食：${res.staple}</span>`}
+            </div>
+          </div>
+        ` : `<p class="hint">目前沒有符合條件的候選項目。</p>`}
+        <div class="row">
+          <button type="button" onclick="state.step = 1; render();">重新篩選</button>
+          <button type="button" class="primary" onclick="startRoulette(true)">重抽一輪</button>
+        </div>
+      `;
+    }
+
+    function startRoulette(isRedraw = false) {
+      const pool = getFilteredPool();
+      if (!pool.length) return;
+
+      const candidates =
+        isRedraw && pool.length > 1 && state.lastPickKey
+          ? pool.filter((p) => p.key !== state.lastPickKey)
+          : pool;
+
+      const finalPick = candidates[Math.floor(Math.random() * candidates.length)];
+      state.step = 5;
+      state.spinning = true;
+      render();
+
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks += 1;
+        state.currentResult = pool[Math.floor(Math.random() * pool.length)];
+        render();
+        if (ticks >= 10) {
+          clearInterval(timer);
+          state.currentResult = finalPick;
+          state.lastPickKey = finalPick.key;
+          state.spinning = false;
+          state.step = 6;
+          render();
+        }
+      }, 90);
+    }
+
+    function openEditor() {
+      document.getElementById("jsonEditor").value = JSON.stringify(state.shops, null, 2);
+      document.getElementById("editorStatus").textContent = "";
+      document.getElementById("editorBackdrop").classList.add("open");
+    }
+
+    function closeEditor() {
+      document.getElementById("editorBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "editorBackdrop") closeEditor();
+    }
+
+    function saveEditorData() {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
+        if (!Array.isArray(parsed)) throw new Error("頂層必須是陣列");
+        state.shops = parsed;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        document.getElementById("editorStatus").textContent = "已儲存並套用";
+        render();
+        setTimeout(closeEditor, 400);
+      } catch (err) {
+        document.getElementById("editorStatus").textContent = `格式錯誤：${err.message}`;
+      }
+    }
+
+    function resetDefaultData() {
+      state.shops = structuredClone(DEFAULT_SHOPS);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.shops));
+      document.getElementById("jsonEditor").value = JSON.stringify(state.shops, null, 2);
+      document.getElementById("editorStatus").textContent = "已還原示範資料";
+      render();
+    }
+
+    requestGPS();
+    render();
+  </script>
+</body>
+</html>
+

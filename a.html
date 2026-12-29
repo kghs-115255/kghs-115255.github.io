@@ -153,9 +153,7 @@
       margin-top: 20px;
     }
 
-    .row.end {
-      justify-content: flex-end;
-    }
+    .row.end { justify-content: flex-end; }
 
     .decision-row {
       display: grid;
@@ -210,12 +208,11 @@
     .drawer-backdrop.open { display: flex; }
     .modal-card {
       width: min(100%, 440px); background: var(--card); border: 1px solid var(--line);
-      border-radius: 20px; padding: 28px 24px; text-align: center;
+      border-radius: 20px; padding: 30px 24px; text-align: center;
       box-shadow: 0 12px 32px rgba(61, 58, 55, 0.18);
     }
-    .modal-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; color: var(--text); }
-    .modal-sub { margin: 0 0 20px; color: var(--muted); font-size: 1rem; line-height: 1.55; }
-    .modal-note { margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+    .modal-title { margin: 0 0 10px; font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 700; color: var(--text); }
+    .modal-sub { margin: 0 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.55; }
 
     @media (max-width: 640px) {
       .option-stack { grid-template-columns: 1fr; }
@@ -234,16 +231,22 @@
     <main class="card" id="stage"></main>
   </div>
 
-  <div class="drawer-backdrop" id="decideBackdrop" aria-modal="true" role="dialog">
+  <div class="drawer-backdrop" id="decideBackdrop" aria-modal="true" role="dialog" onclick="if(event.target.id==='decideBackdrop')closeDecideModal()">
     <div class="modal-card">
       <h2 class="modal-title">快去吃吧！別餓著了</h2>
       <p class="modal-sub" id="decideSummary"></p>
-      <button type="button" class="rose" id="departBtn" style="width:100%;" onclick="departAndClose(event)">好的，出發</button>
-      <div class="modal-note" id="decideFallbackNote"></div>
+      <button type="button" class="rose" style="width:100%;" onclick="closeDecideModal()">知道了</button>
     </div>
   </div>
 
   <script>
+    window.addEventListener("error", (e) => {
+      const stage = document.getElementById("stage");
+      if (stage && !stage.innerHTML.trim()) {
+        stage.innerHTML = `<p class="hint">頁面載入發生錯誤：${e.message}</p>`;
+      }
+    });
+
     const STORAGE_KEY = "what_to_eat_types_v3";
 
     const RAW_TYPES = [
@@ -351,14 +354,18 @@
       types: loadTypes()
     };
 
+    function cloneDefaults() {
+      return DEFAULT_TYPES.map((t) => ({ ...t, shops: [...t.shops], flavors: [...t.flavors] }));
+    }
+
     function loadTypes() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_TYPES);
+        if (!raw) return cloneDefaults();
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_TYPES);
+        return Array.isArray(parsed) && parsed.length ? parsed : cloneDefaults();
       } catch {
-        return structuredClone(DEFAULT_TYPES);
+        return cloneDefaults();
       }
     }
 
@@ -425,22 +432,13 @@
       }
       const flavorText = res.flavor ? `・口味：${res.flavor}` : "";
       document.getElementById("decideSummary").textContent = `今天就吃「${res.typeName}」${flavorText}！`;
-      document.getElementById("decideFallbackNote").textContent = "";
       document.getElementById("decideBackdrop").classList.add("open");
       render();
     }
 
-    function departAndClose(event) {
-      if (event) event.stopPropagation();
-      if (!state.modalOpen) return;
-      window.open("", "_self");
-      window.close();
-      setTimeout(() => {
-        if (!window.closed) {
-          document.getElementById("decideFallbackNote").textContent =
-            "瀏覽器限制無法自動關閉此分頁，請手動按 Ctrl+W（Mac 為 Cmd+W）關閉。";
-        }
-      }, 150);
+    function closeDecideModal() {
+      state.modalOpen = false;
+      document.getElementById("decideBackdrop").classList.remove("open");
     }
 
     function renderSteps() {

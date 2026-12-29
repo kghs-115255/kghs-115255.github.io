@@ -535,6 +535,7 @@
       previewFlavor: null,
       currentResult: null,
       decided: false,
+      closeNotice: "",
       flavorPick: null,
       history: [],
       spinning: false,
@@ -590,6 +591,7 @@
       state.spinning = true;
       state.spinPhase = "flavor";
       state.previewFlavor = pool[0];
+      state.closeNotice = "";
       render();
 
       let ticks = 0;
@@ -612,6 +614,7 @@
     function confirmDecision() {
       if (!state.currentResult) return;
       state.decided = true;
+      state.closeNotice = "";
       const res = state.currentResult;
       const existing = state.history.find((h) => h.roundId === res.roundId);
       if (existing) {
@@ -638,6 +641,14 @@
 
     function closeDecideModal() {
       document.getElementById("decideBackdrop").classList.remove("open");
+      window.open("", "_self");
+      window.close();
+      setTimeout(() => {
+        if (!window.closed) {
+          state.closeNotice = "瀏覽器限制無法自動關閉此分頁，請手動關閉即可。";
+          render();
+        }
+      }, 150);
     }
 
     function handleDecideBackdropClick(e) {
@@ -756,10 +767,10 @@
           ${res ? `
             <div class="result-card">
               <p class="result-type">${res.typeName}</p>
-              <p class="result-pick">${res.shopName}</p>
+              ${res.shopName ? `<p class="result-pick">${res.shopName}</p>` : ""}
               <div class="meta">
                 <span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span>
-                <span>${state.decided ? "已決定" : "已啟用重抽去重"}</span>
+                ${state.decided ? "<span>已決定</span>" : ""}
               </div>
             </div>
             <div class="decision-row">
@@ -768,6 +779,7 @@
                 onclick="startFlavorRoulette(false)">該選什麼口味好呢？</button>
             </div>
             ${flavorEnabled ? "" : `<div class="locked-note">此種類已跳過口味抽籤，可直接按「我決定好了」。</div>`}
+            ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
           ` : `<p class="hint">目前沒有符合條件的種類。</p>`}
 
           ${renderHistoryAndRules()}
@@ -796,15 +808,16 @@
       }
 
       const flavorEnabled = res ? canDrawFlavor(res.typeId) : false;
+      const typeLabel = res ? (res.shopName ? `${res.typeName}（${res.shopName}）` : res.typeName) : "";
       stage.innerHTML = `
         <h2 class="section-title">P6 口味抽籤</h2>
         ${res ? `
           <div class="result-card">
             <p class="result-type">${res.flavor || "尚未抽出口味"}</p>
-            <p class="result-pick">種類：${res.typeName}（${res.shopName}）</p>
+            <p class="result-pick">種類：${typeLabel}</p>
             <div class="meta">
               <span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span>
-              <span>${state.decided ? "已決定" : "口味已啟用去重"}</span>
+              ${state.decided ? "<span>已決定</span>" : ""}
             </div>
           </div>
           <div class="decision-row">
@@ -812,6 +825,7 @@
               onclick="startFlavorRoulette(true)">再抽一次</button>
             <button type="button" class="rose" onclick="confirmDecision()">我決定好了</button>
           </div>
+          ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
         ` : `<p class="hint">請先抽出一種料理種類。</p>`}
 
         ${renderHistoryAndRules()}
@@ -827,12 +841,15 @@
       const historyHtml = state.history.length
         ? `
           <div class="history-list">
-            ${state.history.slice(0, 5).map((h, i) => `
-              <div class="history-item">
-                <span>${h.typeName}・${h.shopName}${h.flavor ? `（${h.flavor}）` : ""}</span>
-                <span class="history-badge">${h.decided ? "已決定" : (i === 0 ? "最新" : `第 ${i + 1} 筆`)}</span>
-              </div>
-            `).join("")}
+            ${state.history.slice(0, 5).map((h, i) => {
+              const label = h.shopName ? `${h.typeName}・${h.shopName}` : h.typeName;
+              return `
+                <div class="history-item">
+                  <span>${label}${h.flavor ? `（${h.flavor}）` : ""}</span>
+                  <span class="history-badge">${h.decided ? "已決定" : (i === 0 ? "最新" : `第 ${i + 1} 筆`)}</span>
+                </div>
+              `;
+            }).join("")}
           </div>
         `
         : "";
@@ -858,7 +875,7 @@
       const chosenType = typeCandidates[Math.floor(Math.random() * typeCandidates.length)];
       const shopList = Array.isArray(chosenType.shops) && chosenType.shops.length
         ? chosenType.shops
-        : [chosenType.isOmakase ? "無菜單料理" : `${chosenType.name}（尚未指定店家）`];
+        : [chosenType.isOmakase ? "無菜單料理" : ""];
       const chosenShop = shopList[Math.floor(Math.random() * shopList.length)];
 
       state.step = 4;
@@ -866,6 +883,7 @@
       state.spinPhase = "type";
       state.previewType = pool[0];
       state.previewShop = null;
+      state.closeNotice = "";
       render();
 
       let ticks = 0;
@@ -878,13 +896,13 @@
           clearInterval(typeTimer);
           state.previewType = chosenType;
           state.spinPhase = "shop";
-          state.previewShop = shopList[0];
+          state.previewShop = chosenShop || chosenType.name;
           render();
 
           let shopTicks = 0;
           const shopTimer = setInterval(() => {
             shopTicks += 1;
-            state.previewShop = shopList[Math.floor(Math.random() * shopList.length)];
+            state.previewShop = shopList[Math.floor(Math.random() * shopList.length)] || chosenType.name;
             render();
 
             if (shopTicks >= 6) {
@@ -951,3 +969,4 @@
   </script>
 </body>
 </html>
+     

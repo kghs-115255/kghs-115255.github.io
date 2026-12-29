@@ -283,15 +283,6 @@
       white-space: nowrap;
     }
 
-    .rules-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -782,7 +773,7 @@
             ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
           ` : `<p class="hint">目前沒有符合條件的種類。</p>`}
 
-          ${renderHistoryAndRules()}
+          ${renderHistory()}
 
           <div class="row">
             <button type="button" onclick="state.step = 1; render();">重新篩選</button>
@@ -828,7 +819,7 @@
           ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
         ` : `<p class="hint">請先抽出一種料理種類。</p>`}
 
-        ${renderHistoryAndRules()}
+        ${renderHistory()}
 
         <div class="row">
           <button type="button" onclick="state.step = 5; render();">回到種類結果</button>
@@ -837,28 +828,19 @@
       `;
     }
 
-    function renderHistoryAndRules() {
-      const historyHtml = state.history.length
-        ? `
-          <div class="history-list">
-            ${state.history.slice(0, 5).map((h, i) => {
-              const label = h.shopName ? `${h.typeName}・${h.shopName}` : h.typeName;
-              return `
-                <div class="history-item">
-                  <span>${label}${h.flavor ? `（${h.flavor}）` : ""}</span>
-                  <span class="history-badge">${h.decided ? "已決定" : (i === 0 ? "最新" : `第 ${i + 1} 筆`)}</span>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `
-        : "";
-
+    function renderHistory() {
+      if (!state.history.length) return "";
       return `
-        ${historyHtml}
-        <div class="rules-note">
-          1. 麵類可選湯或乾者一律列入候選。<br />
-          2. 無菜單種類全程保留，不因篩選被排除。
+        <div class="history-list">
+          ${state.history.slice(0, 5).map((h, i) => {
+            const label = h.shopName ? `${h.typeName}・${h.shopName}` : h.typeName;
+            return `
+              <div class="history-item">
+                <span>${label}${h.flavor ? `（${h.flavor}）` : ""}</span>
+                <span class="history-badge">${h.decided ? "已決定" : (i === 0 ? "最新" : `第 ${i + 1} 筆`)}</span>
+              </div>
+            `;
+          }).join("")}
         </div>
       `;
     }
@@ -912,61 +894,4 @@
                 typeId: chosenType.id,
                 typeName: chosenType.name,
                 shopName: chosenShop,
-                flavor: null,
-                staple: chosenType.staple,
-                isOmakase: Boolean(chosenType.isOmakase)
-              };
-              state.currentResult = finalResult;
-              state.decided = false;
-              state.flavorPick = null;
-              state.lastPickKey = chosenType.id;
-              state.spinning = false;
-              state.step = 5;
-              render();
-            }
-          }, 80);
-        }
-      }, 80);
-    }
-
-    function openEditor() {
-      document.getElementById("jsonEditor").value = JSON.stringify(state.types, null, 2);
-      document.getElementById("editorStatus").textContent = "";
-      document.getElementById("editorBackdrop").classList.add("open");
-    }
-
-    function closeEditor() {
-      document.getElementById("editorBackdrop").classList.remove("open");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "editorBackdrop") closeEditor();
-    }
-
-    function saveEditorData() {
-      try {
-        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
-        if (!Array.isArray(parsed)) throw new Error("頂層必須是陣列");
-        state.types = parsed;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        document.getElementById("editorStatus").textContent = "已儲存並套用";
-        render();
-        setTimeout(closeEditor, 350);
-      } catch (err) {
-        document.getElementById("editorStatus").textContent = `格式錯誤：${err.message}`;
-      }
-    }
-
-    function resetDefaultData() {
-      state.types = structuredClone(DEFAULT_TYPES);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.types));
-      document.getElementById("jsonEditor").value = JSON.stringify(state.types, null, 2);
-      document.getElementById("editorStatus").textContent = "已還原種類清單";
-      render();
-    }
-
-    render();
-  </script>
-</body>
-</html>
      

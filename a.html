@@ -25,15 +25,17 @@
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: 20px 14px 40px;
+      padding: clamp(12px, 2.4vw, 28px) clamp(10px, 2.6vw, 28px) clamp(24px, 4vw, 48px);
     }
 
     .app {
-      width: 100%;
-      max-width: 680px;
+      width: min(100%, 1180px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.8vw, 18px);
     }
 
     header {
@@ -41,12 +43,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin: 0;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
       font-weight: 700;
       letter-spacing: 0.04em;
     }
@@ -54,15 +56,15 @@
     .steps {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: clamp(6px, 1vw, 12px);
+      margin: 0;
     }
 
     .step-pill {
       text-align: center;
-      padding: 7px 4px;
+      padding: clamp(8px, 1.1vw, 12px) 6px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: clamp(0.76rem, 1.25vw, 1.02rem);
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--line);
@@ -76,286 +78,150 @@
     }
 
     .card {
+      flex: 1;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: clamp(16px, 2vw, 24px);
+      padding: clamp(18px, 3.2vw, 40px);
       box-shadow: 0 6px 20px rgba(61, 58, 55, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: clamp(360px, 64dvh, 720px);
     }
 
     .section-title {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
+      margin: 0 0 10px;
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
     }
 
     .hint {
       margin: 0 0 16px;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+      line-height: 1.65;
     }
 
     .stat-banner {
       display: inline-flex;
       align-items: center;
+      align-self: flex-start;
       gap: 8px;
       background: var(--pill);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: clamp(0.86rem, 1.2vw, 1rem);
       margin-bottom: 14px;
     }
 
     .option-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 12px 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: clamp(10px, 1.4vw, 16px);
+      margin: 12px 0 22px;
     }
 
     button {
       font: inherit;
+      font-size: clamp(0.96rem, 1.3vw, 1.12rem);
       cursor: pointer;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
-      padding: 12px 16px;
+      padding: clamp(13px, 1.5vw, 18px) clamp(16px, 2vw, 22px);
       transition: 0.15s ease;
     }
-
     button:hover:not(:disabled) { border-color: var(--slate); }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-      background: var(--pill);
-      border-color: var(--line);
-      color: var(--muted);
-    }
-
-    button.choice {
-      background: var(--slate);
-      border-color: var(--slate);
-      color: #fff;
-      font-weight: 600;
-    }
-
+    button:disabled { cursor: not-allowed; opacity: 0.5; background: var(--pill); color: var(--muted); }
+    button.choice { background: var(--slate); border-color: var(--slate); color: #fff; font-weight: 600; }
     button.choice:hover:not(:disabled) { background: var(--slate-dark); }
-
-    button.choice.selected {
-      background: var(--rose);
-      border-color: var(--rose);
-      color: #fff;
-    }
-
-    button.rose {
-      background: var(--rose);
-      border-color: var(--rose);
-      color: #fff;
-      font-weight: 600;
-    }
-
+    button.choice.selected { background: var(--rose); border-color: var(--rose); color: #fff; }
+    button.rose { background: var(--rose); border-color: var(--rose); color: #fff; font-weight: 600; }
     button.rose:hover:not(:disabled) { background: var(--rose-dark); }
-
-    button.slate-btn {
-      background: var(--slate);
-      border-color: var(--slate);
-      color: #fff;
-      font-weight: 600;
-    }
-
+    button.slate-btn { background: var(--slate); border-color: var(--slate); color: #fff; font-weight: 600; }
     button.slate-btn:hover:not(:disabled) { background: var(--slate-dark); }
-
-    button.ghost {
-      background: transparent;
-      color: var(--muted);
-    }
+    button.ghost { background: transparent; color: var(--muted); }
 
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-top: 18px;
+      margin-top: 20px;
+    }
+
+    .row.end {
+      justify-content: flex-end;
     }
 
     .decision-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .locked-note {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
+      gap: clamp(10px, 1.5vw, 16px);
+      margin-top: 16px;
     }
 
     .roulette-box {
       text-align: center;
-      padding: 36px 16px;
-      border-radius: 16px;
+      padding: clamp(44px, 9vw, 96px) 20px;
+      border-radius: 18px;
       background: var(--surface);
       border: 1px dashed var(--line);
       margin: 16px 0;
     }
-
     .phase-tag {
       display: inline-block;
       background: var(--pill);
       color: var(--slate-dark);
-      font-size: 0.82rem;
+      font-size: clamp(0.84rem, 1.2vw, 1rem);
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-
-    .roulette-name {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .roulette-sub {
-      color: var(--muted);
-      font-size: 1rem;
-    }
+    .roulette-name { font-size: clamp(1.8rem, 4.2vw, 3rem); font-weight: 700; margin-bottom: 6px; }
 
     .result-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: clamp(22px, 3.2vw, 36px);
       margin: 12px 0;
     }
+    .result-type { font-size: clamp(1.65rem, 3.4vw, 2.6rem); font-weight: 700; margin: 0 0 8px; }
+    .result-pick { font-size: clamp(1.12rem, 1.8vw, 1.45rem); color: var(--rose-dark); font-weight: 600; margin: 0 0 12px; }
+    .meta { color: var(--muted); font-size: clamp(0.9rem, 1.25vw, 1.08rem); display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .result-type {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin: 0 0 6px;
-    }
-
-    .result-pick {
-      font-size: 1.12rem;
-      color: var(--rose-dark);
-      font-weight: 600;
-      margin: 0 0 10px;
-    }
-
-    .meta {
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
+    .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
     .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 14px; font-size: clamp(0.88rem, 1.2vw, 1.02rem);
     }
-
-    .history-badge {
-      background: var(--rose);
-      color: #fff;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.76rem;
-      white-space: nowrap;
-    }
+    .history-badge { background: var(--rose); color: #fff; border-radius: 8px; padding: 3px 9px; font-size: 0.8rem; white-space: nowrap; }
 
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(61, 58, 55, 0.35);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(61, 58, 55, 0.42);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-
     .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: 100%;
-      max-width: 640px;
-      background: var(--card);
-      border-radius: 18px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(61, 58, 55, 0.16);
+      width: min(100%, 440px); background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px 24px; text-align: center;
+      box-shadow: 0 12px 32px rgba(61, 58, 55, 0.18);
     }
+    .modal-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .modal-sub { margin: 0 0 20px; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+    .modal-note { margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
 
-    .modal-title {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .modal-sub {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.55;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 280px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      background: var(--surface);
-      color: var(--text);
-      resize: vertical;
-    }
-
-    .status-msg {
-      font-size: 0.88rem;
-      color: var(--slate-dark);
-      min-height: 1.2em;
-    }
-
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
+      .option-stack { grid-template-columns: 1fr; }
       .decision-row { grid-template-columns: 1fr; }
-      .step-pill { font-size: 0.7rem; padding: 6px 2px; }
+      .step-pill { font-size: 0.7rem; padding: 7px 2px; }
+      .card { min-height: auto; }
     }
   </style>
 </head>
@@ -363,42 +229,22 @@
   <div class="app">
     <header>
       <h1>今天吃什麼</h1>
-      <button class="ghost" type="button" onclick="openEditor()">匯入 / 編輯 JSON</button>
     </header>
-
     <nav class="steps" id="stepNav"></nav>
-
     <main class="card" id="stage"></main>
   </div>
 
-  <div class="drawer-backdrop" id="decideBackdrop" onclick="handleDecideBackdropClick(event)">
+  <div class="drawer-backdrop" id="decideBackdrop" aria-modal="true" role="dialog">
     <div class="modal-card">
       <h2 class="modal-title">快去吃吧！別餓著了</h2>
       <p class="modal-sub" id="decideSummary"></p>
-      <button type="button" class="rose" style="width:100%;" onclick="closeDecideModal()">好的，出發</button>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="editorBackdrop" onclick="handleBackdropClick(event)">
-    <div class="drawer">
-      <div class="row" style="margin-top:0;">
-        <strong>匯入 / 編輯種類與口味資料</strong>
-        <button class="ghost" type="button" onclick="closeEditor()">關閉</button>
-      </div>
-      <p class="hint" style="margin:0;">
-        每個項目代表一種「種類」（可選填 `shops` 與 `flavors`；無菜單種類設為 `isOmakase: true` 會全程保留）。
-      </p>
-      <textarea id="jsonEditor"></textarea>
-      <div class="status-msg" id="editorStatus"></div>
-      <div class="row" style="margin-top:0;">
-        <button class="ghost" type="button" onclick="resetDefaultData()">還原種類清單</button>
-        <button class="rose" type="button" onclick="saveEditorData()">儲存並套用</button>
-      </div>
+      <button type="button" class="rose" id="departBtn" style="width:100%;" onclick="departAndClose(event)">好的，出發</button>
+      <div class="modal-note" id="decideFallbackNote"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "what_to_eat_types_v2";
+    const STORAGE_KEY = "what_to_eat_types_v3";
 
     const RAW_TYPES = [
       ["便當", "飯", "none", false, ["排骨便當", "雞腿便當", "控肉便當", "燒肉便當", "叉燒便當", "烤鴨便當", "三寶飯便當", "油雞便當", "椒麻雞便當", "鯖魚便當", "鮭魚便當", "炸蝦便當", "豬排便當", "池上便當", "奮起湖便當", "素食便當"]],
@@ -493,43 +339,15 @@
 
     const DEFAULT_TYPES = [
       ...RAW_TYPES.map(([name, staple, broth, seafood, flavors], idx) => ({
-        id: `t_${idx + 1}`,
-        name,
-        staple,
-        broth,
-        seafood,
-        isOmakase: false,
-        shops: [],
-        flavors
+        id: `t_${idx + 1}`, name, staple, broth, seafood, isOmakase: false, shops: [], flavors
       })),
-      {
-        id: "t_omakase",
-        name: "無菜單店家",
-        staple: "all",
-        broth: "both",
-        seafood: false,
-        isOmakase: true,
-        shops: [],
-        flavors: []
-      }
+      { id: "t_omakase", name: "無菜單店家", staple: "all", broth: "both", seafood: false, isOmakase: true, shops: [], flavors: [] }
     ];
 
     const state = {
-      step: 1,
-      staple: "all",
-      broth: "all",
-      seafood: "all",
-      lastPickKey: null,
-      spinPhase: "type",
-      previewType: null,
-      previewShop: null,
-      previewFlavor: null,
-      currentResult: null,
-      decided: false,
-      closeNotice: "",
-      flavorPick: null,
-      history: [],
-      spinning: false,
+      step: 1, staple: "all", broth: "all", seafood: "all",
+      lastPickKey: null, spinPhase: "type", previewType: null, previewShop: null, previewFlavor: null,
+      currentResult: null, decided: false, modalOpen: false, flavorPick: null, history: [], spinning: false,
       types: loadTypes()
     };
 
@@ -557,40 +375,31 @@
     }
 
     function getFlavorPool(typeObj) {
-      if (!typeObj || !Array.isArray(typeObj.flavors)) return [];
-      return typeObj.flavors.filter((f) => typeof f === "string" && f.trim().length > 0);
+      return (!typeObj || !Array.isArray(typeObj.flavors))
+        ? []
+        : typeObj.flavors.filter((f) => typeof f === "string" && f.trim().length > 0);
     }
 
     function canDrawFlavor(typeId) {
-      const typeObj = state.types.find((t) => t.id === typeId);
-      return getFlavorPool(typeObj).length > 0;
+      return getFlavorPool(state.types.find((t) => t.id === typeId)).length > 0;
     }
 
     function startFlavorRoulette(isRedraw = false) {
       if (!state.currentResult || state.spinning) return;
-      const typeObj = state.types.find((t) => t.id === state.currentResult.typeId);
-      const pool = getFlavorPool(typeObj);
+      const pool = getFlavorPool(state.types.find((t) => t.id === state.currentResult.typeId));
       if (!pool.length) return;
-
-      const candidates =
-        isRedraw && pool.length > 1 && state.flavorPick
-          ? pool.filter((f) => f !== state.flavorPick)
-          : pool;
+      const candidates = isRedraw && pool.length > 1 && state.flavorPick
+        ? pool.filter((f) => f !== state.flavorPick)
+        : pool;
       const chosen = candidates[Math.floor(Math.random() * candidates.length)];
 
-      state.step = 6;
-      state.spinning = true;
-      state.spinPhase = "flavor";
-      state.previewFlavor = pool[0];
-      state.closeNotice = "";
+      state.step = 6; state.spinning = true; state.spinPhase = "flavor"; state.previewFlavor = pool[0];
       render();
-
       let ticks = 0;
       const timer = setInterval(() => {
         ticks += 1;
         state.previewFlavor = pool[Math.floor(Math.random() * pool.length)];
         render();
-
         if (ticks >= 9) {
           clearInterval(timer);
           state.flavorPick = chosen;
@@ -605,54 +414,39 @@
     function confirmDecision() {
       if (!state.currentResult) return;
       state.decided = true;
-      state.closeNotice = "";
+      state.modalOpen = true;
       const res = state.currentResult;
       const existing = state.history.find((h) => h.roundId === res.roundId);
       if (existing) {
         existing.flavor = res.flavor || null;
         existing.decided = true;
       } else {
-        state.history.unshift({
-          roundId: res.roundId,
-          typeId: res.typeId,
-          typeName: res.typeName,
-          shopName: res.shopName,
-          flavor: res.flavor || null,
-          staple: res.staple,
-          isOmakase: res.isOmakase,
-          decided: true
-        });
+        state.history.unshift({ ...res, decided: true });
       }
       const flavorText = res.flavor ? `・口味：${res.flavor}` : "";
-      document.getElementById("decideSummary").textContent =
-        `今天就吃「${res.typeName}」${flavorText}！`;
+      document.getElementById("decideSummary").textContent = `今天就吃「${res.typeName}」${flavorText}！`;
+      document.getElementById("decideFallbackNote").textContent = "";
       document.getElementById("decideBackdrop").classList.add("open");
       render();
     }
 
-    function closeDecideModal() {
-      document.getElementById("decideBackdrop").classList.remove("open");
+    function departAndClose(event) {
+      if (event) event.stopPropagation();
+      if (!state.modalOpen) return;
       window.open("", "_self");
       window.close();
       setTimeout(() => {
         if (!window.closed) {
-          state.closeNotice = "瀏覽器限制無法自動關閉此分頁，請手動關閉即可。";
-          render();
+          document.getElementById("decideFallbackNote").textContent =
+            "瀏覽器限制無法自動關閉此分頁，請手動按 Ctrl+W（Mac 為 Cmd+W）關閉。";
         }
       }, 150);
     }
 
-    function handleDecideBackdropClick(e) {
-      if (e.target.id === "decideBackdrop") closeDecideModal();
-    }
-
     function renderSteps() {
-      const labels = ["P1 主食", "P2 湯乾", "P3 海鮮", "P4 抽籤", "P5 種類", "P6 口味"];
+      const labels = ["主食分類", "湯乾偏好", "海鮮篩選", "抽籤中", "抽籤結果", "口味抽籤"];
       document.getElementById("stepNav").innerHTML = labels
-        .map((label, idx) => {
-          const n = idx + 1;
-          return `<div class="step-pill ${state.step === n ? "active" : ""}">${label}</div>`;
-        })
+        .map((label, idx) => `<div class="step-pill ${state.step === idx + 1 ? "active" : ""}">${label}</div>`)
         .join("");
     }
 
@@ -662,91 +456,65 @@
       const filteredTypes = getFilteredTypes();
 
       if (state.step === 1) {
-        const opts = [
-          { value: "飯", label: "飯" },
-          { value: "麵", label: "麵" },
-          { value: "餃類", label: "餃類" },
-          { value: "其他", label: "其他" },
-          { value: "all", label: "皆可" }
-        ];
+        const opts = [["飯", "飯"], ["麵", "麵"], ["餃類", "餃類"], ["其他", "其他"], ["all", "皆可"]];
         stage.innerHTML = `
-          <h2 class="section-title">P1 主食分類</h2>
-          <p class="hint">無菜單種類會全程保留。</p>
-          <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
-          <div class="option-stack">
-            ${opts.map((o) => `
-              <button type="button" class="choice ${state.staple === o.value ? "selected" : ""}"
-                onclick="state.staple = '${o.value}'; state.step = 2; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">主食分類</h2>
+            <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
+            <div class="option-stack">${opts.map(([v, l]) => `<button type="button" class="choice ${state.staple===v?"selected":""}" onclick="state.staple='${v}';state.step=2;render();">${l}</button>`).join("")}</div>
           </div>
-          <div class="row">
-            <button type="button" class="ghost" onclick="state.staple='all'; state.broth='all'; state.seafood='all'; render();">全部設為皆可</button>
-            <button type="button" class="rose" onclick="state.step = 2; render();">下一步</button>
-          </div>
-        `;
+          <div class="row end">
+            <button type="button" class="rose" onclick="state.step=2;render();">下一步</button>
+          </div>`;
         return;
       }
 
       if (state.step === 2) {
-        const opts = [
-          { value: "soup", label: "湯" },
-          { value: "dry", label: "乾" },
-          { value: "all", label: "皆可" }
-        ];
+        const opts = [["soup", "湯"], ["dry", "乾"], ["all", "皆可"]];
         stage.innerHTML = `
-          <h2 class="section-title">P2 湯乾偏好</h2>
-          <p class="hint">可選湯或乾的種類，不管選哪個按鈕都會列入候選池。</p>
-          <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
-          <div class="option-stack">
-            ${opts.map((o) => `
-              <button type="button" class="choice ${state.broth === o.value ? "selected" : ""}"
-                onclick="state.broth = '${o.value}'; state.step = 3; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">湯乾偏好</h2>
+            <p class="hint">若品項可湯可乾，則一律列入候選。</p>
+            <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
+            <div class="option-stack">${opts.map(([v, l]) => `<button type="button" class="choice ${state.broth===v?"selected":""}" onclick="state.broth='${v}';state.step=3;render();">${l}</button>`).join("")}</div>
           </div>
           <div class="row">
-            <button type="button" onclick="state.step = 1; render();">上一步</button>
-            <button type="button" class="rose" onclick="state.step = 3; render();">下一步</button>
-          </div>
-        `;
+            <button type="button" onclick="state.step=1;render();">上一步</button>
+            <button type="button" class="rose" onclick="state.step=3;render();">下一步</button>
+          </div>`;
         return;
       }
 
       if (state.step === 3) {
         const opts = [
-          { value: "non", label: "非海鮮" },
-          { value: "seafood", label: "海鮮" },
-          { value: "all", label: "皆可" }
+          ["non", "非海鮮（例如：牛肉、豬肉等）"],
+          ["seafood", "海鮮"],
+          ["all", "皆可"]
         ];
         stage.innerHTML = `
-          <h2 class="section-title">P3 海鮮篩選</h2>
-          <p class="hint">無菜單種類會全程保留。</p>
-          <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
-          <div class="option-stack">
-            ${opts.map((o) => `
-              <button type="button" class="choice ${state.seafood === o.value ? "selected" : ""}"
-                onclick="state.seafood = '${o.value}'; render();">${o.label}</button>
-            `).join("")}
+          <div>
+            <h2 class="section-title">海鮮篩選</h2>
+            <p class="hint">非海鮮包含牛肉、豬肉、雞肉等非海鮮品項；無菜單種類會全程保留。</p>
+            <div class="stat-banner">符合種類 ${filteredTypes.length} 種</div>
+            <div class="option-stack">${opts.map(([v, l]) => `<button type="button" class="choice ${state.seafood===v?"selected":""}" onclick="state.seafood='${v}';render();">${l}</button>`).join("")}</div>
           </div>
           <div class="row">
-            <button type="button" onclick="state.step = 2; render();">上一步</button>
-            <button type="button" class="rose" ${filteredTypes.length ? "" : "disabled"}
-              onclick="startRoulette(false)">開始抽籤</button>
-          </div>
-        `;
+            <button type="button" onclick="state.step=2;render();">上一步</button>
+            <button type="button" class="rose" ${filteredTypes.length?"":"disabled"} onclick="startRoulette(false)">開始抽籤</button>
+          </div>`;
         return;
       }
 
       if (state.step === 4) {
-        const isTypePhase = state.spinPhase === "type";
+        const isType = state.spinPhase === "type";
         stage.innerHTML = `
-          <h2 class="section-title">P4 抽籤中</h2>
-          <p class="hint">${isTypePhase ? "第一步：先從符合條件的種類中抽出今天吃哪一種..." : "第二步：已鎖定種類，正在挑選對應店家或餐點..."}</p>
-          <div class="roulette-box">
-            <div class="phase-tag">${isTypePhase ? "抽出種類中" : `已抽中種類：${state.previewType?.name || ""}`}</div>
-            <div class="roulette-name">${isTypePhase ? (state.previewType?.name || "準備中") : (state.previewShop || "準備中")}</div>
-            <div class="roulette-sub">${isTypePhase ? "種類確認後再抽店家" : "即將揭曉結果"}</div>
-          </div>
-        `;
+          <div>
+            <h2 class="section-title">抽籤中</h2>
+            <div class="roulette-box">
+              <div class="phase-tag">${isType ? "抽出種類中" : state.previewType?.name || ""}</div>
+              <div class="roulette-name">${isType ? (state.previewType?.name || "準備中") : (state.previewShop || "準備中")}</div>
+            </div>
+          </div>`;
         return;
       }
 
@@ -754,144 +522,116 @@
         const res = state.currentResult;
         const flavorEnabled = res ? canDrawFlavor(res.typeId) : false;
         stage.innerHTML = `
-          <h2 class="section-title">P5 抽籤結果</h2>
-          ${res ? `
-            <div class="result-card">
-              <p class="result-type">${res.typeName}</p>
-              ${res.shopName ? `<p class="result-pick">${res.shopName}</p>` : ""}
-              <div class="meta">
-                <span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span>
-                ${state.decided ? "<span>已決定</span>" : ""}
+          <div>
+            <h2 class="section-title">抽籤結果</h2>
+            ${res ? `
+              <div class="result-card">
+                <p class="result-type">${res.typeName}</p>
+                ${res.shopName ? `<p class="result-pick">${res.shopName}</p>` : ""}
+                <div class="meta"><span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span></div>
               </div>
-            </div>
-            <div class="decision-row">
-              <button type="button" class="rose" onclick="confirmDecision()">我決定好了</button>
-              <button type="button" class="slate-btn" ${flavorEnabled ? "" : "disabled"}
-                onclick="startFlavorRoulette(false)">該選什麼口味好呢？</button>
-            </div>
-            ${flavorEnabled ? "" : `<div class="locked-note">此種類已跳過口味抽籤，可直接按「我決定好了」。</div>`}
-            ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
-          ` : `<p class="hint">目前沒有符合條件的種類。</p>`}
-
-          ${renderHistory()}
-
-          <div class="row">
-            <button type="button" onclick="state.step = 1; render();">重新篩選</button>
-            <button type="button" ${filteredTypes.length ? "" : "disabled"}
-              onclick="startRoulette(true)">再抽一次</button>
+              <div class="decision-row">
+                <button type="button" class="rose" onclick="confirmDecision()">我決定好了</button>
+                <button type="button" class="slate-btn" ${flavorEnabled?"":"disabled"} onclick="startFlavorRoulette(false)">該選什麼口味好呢？</button>
+              </div>
+            ` : `<p class="hint">目前沒有符合條件的種類。</p>`}
+            ${renderHistory()}
           </div>
-        `;
+          <div class="row">
+            <button type="button" onclick="state.step=1;render();">重新篩選</button>
+            <button type="button" ${filteredTypes.length?"":"disabled"} onclick="startRoulette(true)">再抽一次</button>
+          </div>`;
         return;
       }
 
       const res = state.currentResult;
       if (state.spinning) {
         stage.innerHTML = `
-          <h2 class="section-title">P6 口味抽籤中</h2>
-          <p class="hint">正在為「${res ? res.typeName : ""}」挑選口味...</p>
-          <div class="roulette-box">
-            <div class="phase-tag">抽出口味中</div>
-            <div class="roulette-name">${state.previewFlavor || "準備中"}</div>
-            <div class="roulette-sub">即將揭曉口味</div>
-          </div>
-        `;
+          <div>
+            <h2 class="section-title">口味抽籤中</h2>
+            <div class="roulette-box">
+              <div class="phase-tag">${res ? res.typeName : ""}</div>
+              <div class="roulette-name">${state.previewFlavor || "準備中"}</div>
+            </div>
+          </div>`;
         return;
       }
 
       const flavorEnabled = res ? canDrawFlavor(res.typeId) : false;
       const typeLabel = res ? (res.shopName ? `${res.typeName}（${res.shopName}）` : res.typeName) : "";
       stage.innerHTML = `
-        <h2 class="section-title">P6 口味抽籤</h2>
-        ${res ? `
-          <div class="result-card">
-            <p class="result-type">${res.flavor || "尚未抽出口味"}</p>
-            <p class="result-pick">種類：${typeLabel}</p>
-            <div class="meta">
-              <span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span>
-              ${state.decided ? "<span>已決定</span>" : ""}
+        <div>
+          <h2 class="section-title">口味抽籤</h2>
+          ${res ? `
+            <div class="result-card">
+              <p class="result-type">${res.flavor || "尚未抽出口味"}</p>
+              <p class="result-pick">種類：${typeLabel}</p>
+              <div class="meta"><span>${res.isOmakase ? "無菜單保留" : `主食：${res.staple}`}</span></div>
             </div>
-          </div>
-          <div class="decision-row">
-            <button type="button" class="slate-btn" ${flavorEnabled ? "" : "disabled"}
-              onclick="startFlavorRoulette(true)">再抽一次</button>
-            <button type="button" class="rose" onclick="confirmDecision()">我決定好了</button>
-          </div>
-          ${state.closeNotice ? `<div class="locked-note">${state.closeNotice}</div>` : ""}
-        ` : `<p class="hint">請先抽出一種料理種類。</p>`}
-
-        ${renderHistory()}
-
-        <div class="row">
-          <button type="button" onclick="state.step = 5; render();">回到種類結果</button>
-          <button type="button" class="ghost" onclick="state.step = 1; render();">重新篩選</button>
+            <div class="decision-row">
+              <button type="button" class="slate-btn" ${flavorEnabled?"":"disabled"} onclick="startFlavorRoulette(true)">再抽一次</button>
+              <button type="button" class="rose" onclick="confirmDecision()">我決定好了</button>
+            </div>
+          ` : `<p class="hint">請先抽出一種料理種類。</p>`}
+          ${renderHistory()}
         </div>
-      `;
+        <div class="row">
+          <button type="button" onclick="state.step=5;render();">回到種類結果</button>
+          <button type="button" class="ghost" onclick="state.step=1;render();">重新篩選</button>
+        </div>`;
     }
 
     function renderHistory() {
       if (!state.history.length) return "";
-      return `
-        <div class="history-list">
-          ${state.history.slice(0, 5).map((h, i) => {
-            const label = h.shopName ? `${h.typeName}・${h.shopName}` : h.typeName;
-            return `
-              <div class="history-item">
-                <span>${label}${h.flavor ? `（${h.flavor}）` : ""}</span>
-                <span class="history-badge">${h.decided ? "已決定" : (i === 0 ? "最新" : `第 ${i + 1} 筆`)}</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
+      return `<div class="history-list">${state.history.slice(0, 5).map((h, i) => `
+        <div class="history-item">
+          <span>${h.shopName ? `${h.typeName}・${h.shopName}` : h.typeName}${h.flavor ? `（${h.flavor}）` : ""}</span>
+          <span class="history-badge">${h.decided ? "已決定" : `第 ${i + 1} 筆`}</span>
+        </div>`).join("")}</div>`;
     }
 
     function startRoulette(isRedraw = false) {
       const pool = getFilteredTypes();
       if (!pool.length) return;
-
-      const typeCandidates =
-        isRedraw && pool.length > 1 && state.lastPickKey
-          ? pool.filter((t) => t.id !== state.lastPickKey)
-          : pool;
-
-      const chosenType = typeCandidates[Math.floor(Math.random() * typeCandidates.length)];
-      const shopList = Array.isArray(chosenType.shops) && chosenType.shops.length
-        ? chosenType.shops
-        : [chosenType.isOmakase ? "無菜單料理" : ""];
+      const candidates = isRedraw && pool.length > 1 && state.lastPickKey ? pool.filter((t) => t.id !== state.lastPickKey) : pool;
+      const chosenType = candidates[Math.floor(Math.random() * candidates.length)];
+      const shopList = Array.isArray(chosenType.shops) && chosenType.shops.length ? chosenType.shops : [chosenType.isOmakase ? "無菜單料理" : ""];
       const chosenShop = shopList[Math.floor(Math.random() * shopList.length)];
 
-      state.step = 4;
-      state.spinning = true;
-      state.spinPhase = "type";
-      state.previewType = pool[0];
-      state.previewShop = null;
-      state.closeNotice = "";
+      state.step = 4; state.spinning = true; state.spinPhase = "type"; state.previewType = pool[0]; state.previewShop = null;
       render();
-
       let ticks = 0;
       const typeTimer = setInterval(() => {
         ticks += 1;
         state.previewType = pool[Math.floor(Math.random() * pool.length)];
         render();
-
         if (ticks >= 10) {
           clearInterval(typeTimer);
-          state.previewType = chosenType;
-          state.spinPhase = "shop";
-          state.previewShop = chosenShop || chosenType.name;
+          state.previewType = chosenType; state.spinPhase = "shop"; state.previewShop = chosenShop || chosenType.name;
           render();
-
           let shopTicks = 0;
           const shopTimer = setInterval(() => {
             shopTicks += 1;
             state.previewShop = shopList[Math.floor(Math.random() * shopList.length)] || chosenType.name;
             render();
-
             if (shopTicks >= 6) {
               clearInterval(shopTimer);
-              const finalResult = {
+              state.currentResult = {
                 roundId: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                typeId: chosenType.id,
-                typeName: chosenType.name,
-                shopName: chosenShop,
+                typeId: chosenType.id, typeName: chosenType.name, shopName: chosenShop,
+                flavor: null, staple: chosenType.staple, isOmakase: Boolean(chosenType.isOmakase)
+              };
+              state.decided = false; state.modalOpen = false; state.flavorPick = null; state.lastPickKey = chosenType.id;
+              state.spinning = false; state.step = 5;
+              render();
+            }
+          }, 80);
+        }
+      }, 80);
+    }
+
+    render();
+  </script>
+</body>
+</html>
      
